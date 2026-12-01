@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusSaver - Hostel Energy &amp; Water Dashboard</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>CampusSaver</h1><p>See how much electricity and water each hostel block uses, spot waste early, and act on it.</p></header>
+<main>
+<div id="banner" class="banner" role="status"></div>
+<section class="controls" aria-label="Settings">
+<label>Block <select id="block"></select></label>
+<label>Tariff (Rs per kWh) <input id="rate" type="number" step="0.1" min="0"></label>
+<label>Emission factor (kg CO2 per kWh) <input id="ef" type="number" step="0.01" min="0"></label>
+<label>Alert above baseline (%) <input id="thr" type="number" step="1" min="1"></label>
+</section>
+<section id="summary" class="summary" aria-live="polite"></section>
+<section class="charts">
+<figure><figcaption>Electricity (kWh per month)</figcaption><div id="c-kwh"></div></figure>
+<figure><figcaption>Water (litres per month)</figcaption><div id="c-water"></div></figure>
+</section>
+<section><h2>Alerts and tips</h2><div id="alerts"></div></section>
+<section><h2>Add a monthly reading</h2>
+<div class="form">
+<label>Block <input id="f-block" placeholder="e.g. Block A"></label>
+<label>Month <input id="f-month" type="month"></label>
+<label>Electricity (kWh) <input id="f-kwh" type="number" min="0"></label>
+<label>Water (litres) <input id="f-water" type="number" min="0"></label>
+<button id="add">Add reading</button></div>
+<p id="msg" class="msg" role="alert"></p>
+<div class="tools">
+<button id="sample" class="ghost">Load sample data</button>
+<button id="clear" class="ghost">Clear all data</button>
+<button id="export" class="ghost">Export CSV</button>
+<label class="ghost filebtn">Import CSV <input id="import" type="file" accept=".csv" hidden></label>
+</div>
+<div class="tablewrap"><table id="table"></table></div>
+</section>
+</main>
+<footer>Baseline = average of a block's first three months. Savings = baseline minus latest month, when lower. Cost and CO2 use the tariff and emission factor above; change them to match your campus. Data stays in your browser.</footer>
+<script src="app.js"></script>
+</body></html>
